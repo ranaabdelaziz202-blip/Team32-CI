@@ -1,7 +1,21 @@
+import csv
 import hashlib
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 import torch
+
+
+CHECKPOINT_FIELDS = [
+    "run_id",
+    "milestone",
+    "table_ref",
+    "model_name",
+    "seed",
+    "split_evaluated",
+    "checkpoint_filename",
+    "drive_url",
+    "sha256",
+]
 
 
 def save_checkpoint(
@@ -60,3 +74,57 @@ def compute_sha256(file_path: str) -> str:
         for chunk in iter(lambda: f.read(8192), b""):
             sha256.update(chunk)
     return sha256.hexdigest()
+
+
+def register_checkpoint(
+    run_id: str,
+    milestone: str,
+    table_ref: str,
+    model_name: str,
+    seed: int,
+    split_evaluated: str,
+    ckpt_path: str,
+    drive_url: str,
+    csv_path: str = "results/checkpoints.csv",
+) -> str:
+    """Compute SHA-256 for ckpt_path and upsert its row in results/checkpoints.csv."""
+    ckpt_file = Path(ckpt_path)
+    if not ckpt_file.exists():
+        raise FileNotFoundError(f"Checkpoint not found: {ckpt_file}")
+
+    sha256 = compute_sha256(str(ckpt_file))
+    registry = Path(csv_path)
+    registry.parent.mkdir(parents=True, exist_ok=True)
+
+    rows: List[Dict[str, str]] = []
+    if registry.exists():
+        with open(registry, "r", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f))
+
+    new_row = {
+        "run_id": str(run_id),
+        "milestone": str(milestone),
+        "table_ref": str(table_ref),
+        "model_name": str(model_name),
+        "seed": str(seed),
+        "split_evaluated": str(split_evaluated),
+        "checkpoint_filename": ckpt_file.name,
+        "drive_url": str(drive_url),
+        "sha256": sha256,
+    }
+
+    updated = False
+    for idx, row in enumerate(rows):
+        if row["run_id"] == new_row["run_id"] and row["checkpoint_filename"] == new_row["checkpoint_filename"]:
+            rows[idx] = new_row
+            updated = True
+            break
+    if not updated:
+        rows.append(new_row)
+
+    with open(registry, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=CHECKPOINT_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    return sha256
