@@ -1,0 +1,12 @@
+Label,WordNet_ID,Class,TRAIN,VAL,TEST,Converted_to_RGB,Rejected_and_Reason
+0,n01494475,hammerhead,1170,130,50,L:23,None
+1,n01798484,prairie chicken,1170,130,50,L:1,None
+2,n02092002,Scottish deerhound,1170,130,50,L:24,None
+3,n02092339,Weimaraner,1170,130,50,L:87,None
+4,n02259212,leafhopper,1170,130,50,None,None
+5,n02865351,bolo tie,1170,130,50,L:9,None
+6,n03794056,mousetrap,1170,130,50,L:31,None
+7,n03866082,overskirt,904,101,50,L:1,None
+8,n04266014,space shuttle,1114,124,50,L:4,None
+9,n07920052,espresso,1170,130,50,L:12,None
+-,TOTAL,All 10 Classes,11378,1265,500,-,-

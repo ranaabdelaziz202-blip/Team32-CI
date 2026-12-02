@@ -5,8 +5,8 @@ __pycache__/
 .env
 
 # Raw images & packed dataset arrays (keep in Google Drive, never in Git)
-raw_imagenet/
-data/
+/raw_imagenet/
+/data/
 *.npy
 *.npz
 *.h5
@@ -21,7 +21,7 @@ data/
 !results/figures/*.png
 
 # Model weights & checkpoints (keep in Google Drive, track in results/checkpoints.csv)
-checkpoints/
+/checkpoints/
 *.pt
 *.pth
 *.ckpt
