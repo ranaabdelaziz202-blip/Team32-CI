@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+
+# Raw images & packed dataset arrays (keep in Google Drive, never in Git)
+raw_imagenet/
+data/
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.tar
+*.tar.gz
+*.zip
+*.jpg
+*.jpeg
+*.JPEG
+*.png
+!results/figures/*.png
+
+# Model weights & checkpoints (keep in Google Drive, track in results/checkpoints.csv)
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
