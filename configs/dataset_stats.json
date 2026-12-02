@@ -1,0 +1,35 @@
+{
+  "seed": 42,
+  "image_size": 64,
+  "resize_method": "shortest_edge_64_bicubic_then_center_crop",
+  "train_shape": [
+    11378,
+    64,
+    64,
+    3
+  ],
+  "val_shape": [
+    1265,
+    64,
+    64,
+    3
+  ],
+  "test_shape": [
+    500,
+    64,
+    64,
+    3
+  ],
+  "channel_mean_rgb": [
+    0.359993,
+    0.359993,
+    0.359993
+  ],
+  "channel_std_rgb": [
+    0.276462,
+    0.256324,
+    0.256833
+  ],
+  "npz_size_mb": 154.12,
+  "npz_sha256": "1af2d6a210a2f0bb8f1011a4606f7a333133d1d929e2afd58f9cacbe4e1792fc"
+}
