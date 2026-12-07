@@ -1,0 +1,10 @@
+{
+  "run_id": "ae_run4_denoising",
+  "description": "Run 4: denoising, Gaussian noise std 0.1 on the input only (only change from Run 1)",
+  "latent_dim": 64,
+  "epochs": 40,
+  "batch_size": 128,
+  "lr": 0.001,
+  "seed": 42,
+  "noise_std": 0.1
+}

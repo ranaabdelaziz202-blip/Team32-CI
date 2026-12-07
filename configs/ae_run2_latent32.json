@@ -1,0 +1,10 @@
+{
+  "run_id": "ae_run2_latent32",
+  "description": "Run 2: latent size 32 (only change from Run 1)",
+  "latent_dim": 32,
+  "epochs": 40,
+  "batch_size": 128,
+  "lr": 0.001,
+  "seed": 42,
+  "noise_std": 0.0
+}
