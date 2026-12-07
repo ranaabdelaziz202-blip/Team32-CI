@@ -1,0 +1,6 @@
+coordinate,variance,share_of_total_variance,d_brightness,d_red,d_green,d_blue,mean_abs_pixel_change,classes_high,classes_low
+PC1,34.5036,0.2085,0.7322,0.7606,0.7231,0.713,0.7322,bolo tie +0.37; mousetrap +0.23,leafhopper -0.51; hammerhead -0.47
+PC2,14.4993,0.0876,0.011,-0.4956,0.0289,0.4999,0.3899,hammerhead +1.70; space shuttle +0.45,leafhopper -0.75; espresso -0.56
+PC3,9.0646,0.0548,0.0412,-0.0638,0.031,0.1564,0.3741,hammerhead +0.30; bolo tie +0.28,leafhopper -0.27; prairie chicken -0.24
+PC4,6.3604,0.0384,0.0081,0.0555,-0.0098,-0.0214,0.3016,space shuttle +0.37; espresso +0.21,hammerhead -0.25; leafhopper -0.17
+PC5,5.5222,0.0334,-0.0069,0.0021,-0.0473,0.0245,0.2668,Scottish deerhound +0.35; overskirt +0.28,leafhopper -0.44; space shuttle -0.32

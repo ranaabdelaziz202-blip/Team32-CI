@@ -1,0 +1,62 @@
+{
+  "dims": {
+    "source_run_id": "ae_run3_latent256",
+    "ckpt_sha256": "3a295567a83f2426fe1f6148570f387f67d7aaae2f1beafd5a1a80bb1cf13871",
+    "coordinates": [
+      "dim 219",
+      "dim 180",
+      "dim 150",
+      "dim 12",
+      "dim 194"
+    ],
+    "steps_sd": [
+      -3.0,
+      -2.0,
+      -1.0,
+      0.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "value_rule": "coordinate set to VAL mean + s * VAL std of that coordinate; all other coordinates unchanged",
+    "base_images": {
+      "hammerhead": 35,
+      "leafhopper": 520,
+      "Weimaraner": 438
+    },
+    "base_image_rule": "VAL image nearest (centred cosine) to its class mean latent",
+    "effect_images": 64,
+    "seed": 42,
+    "top_k_share_of_variance": 0.115
+  },
+  "pca": {
+    "source_run_id": "ae_run3_latent256",
+    "ckpt_sha256": "3a295567a83f2426fe1f6148570f387f67d7aaae2f1beafd5a1a80bb1cf13871",
+    "coordinates": [
+      "PC1",
+      "PC2",
+      "PC3",
+      "PC4",
+      "PC5"
+    ],
+    "steps_sd": [
+      -3.0,
+      -2.0,
+      -1.0,
+      0.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "value_rule": "coordinate set to VAL mean + s * VAL std of that coordinate; all other coordinates unchanged",
+    "base_images": {
+      "hammerhead": 35,
+      "leafhopper": 520,
+      "Weimaraner": 438
+    },
+    "base_image_rule": "VAL image nearest (centred cosine) to its class mean latent",
+    "effect_images": 64,
+    "seed": 42,
+    "top_k_share_of_variance": 0.4228
+  }
+}
