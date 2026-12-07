@@ -1,0 +1,5 @@
+Run,Run_ID,Latent_dim,Noise_std,Params,VAL_recon_MSE_best,Best_epoch,VAL_recon_MSE_last_epoch,Epochs,Train_time_s,Peak_GPU_MB,Sessions,Chosen
+Run 1: default (latent 64),ae_run1_default,64,0.0,1243203,0.01151,25,0.01319,100,315,289.26,1,
+Run 2: latent 32,ae_run2_latent32,32,0.0,718883,0.01546,22,0.01717,100,317,281.25,2,
+Run 3: latent 256,ae_run3_latent256,256,0.0,4389123,0.00633,31,0.00737,100,344,337.36,1,yes
+"Run 4: denoising (latent 64, noise 0.1)",ae_run4_denoising,64,0.1,1243203,0.01173,24,0.01349,100,319,295.73,1,
