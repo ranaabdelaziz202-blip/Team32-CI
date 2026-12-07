@@ -2,7 +2,7 @@
   "run_id": "ae_run1_default",
   "description": "Run 1: default settings",
   "latent_dim": 64,
-  "epochs": 40,
+  "epochs": 100,
   "batch_size": 128,
   "lr": 0.001,
   "seed": 42,
