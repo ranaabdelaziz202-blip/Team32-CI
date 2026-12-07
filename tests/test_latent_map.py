@@ -3,7 +3,8 @@
 import numpy as np
 import pytest
 
-from src.analysis.latent_map import class_names, knn_indices, knn_mixing, overlap_examples, ranked_pairs
+from src.analysis.latent_map import (class_names, example_direction, hubness, knn_indices, knn_mixing,
+                                     overlap_examples, prepare, ranked_pairs)
 
 
 def _toy():
@@ -43,6 +44,37 @@ def test_overlap_examples_pairs_a_with_nearest_b():
     assert len(ex) == 2
     for i, j in ex:
         assert y[i] == 1 and y[j] == 2
+
+
+def test_prepare_cosine_centres_and_normalises():
+    z = np.array([[1.0, 2.0], [3.0, 2.0], [2.0, 5.0]])
+    v = prepare(z, "cosine")
+    assert np.allclose(np.linalg.norm(v, axis=1), 1.0)
+    assert np.allclose(prepare(z, "euclidean"), z)
+
+
+def test_cosine_removes_a_centre_hub():
+    """Hubness is a high-dimensional effect: in 50-D, a class packed near the centre is
+    closer to everyone than the outer points are to each other, so with Euclidean
+    distance it is everyone's neighbour (our prairie chicken case). Centred cosine fixes it."""
+    rng = np.random.default_rng(0)
+    d = 50
+    mu1, mu2 = np.zeros(d), np.zeros(d)
+    mu1[0], mu2[1] = 4.0, 4.0
+    centre = rng.normal(0, 0.3, (30, d))
+    c1 = mu1 + rng.normal(0, 1, (30, d))
+    c2 = mu2 + rng.normal(0, 1, (30, d))
+    z, y = np.vstack([centre, c1, c2]), np.repeat([0, 1, 2], 30)
+    hub_e = hubness(knn_mixing(y, knn_indices(prepare(z, "euclidean"), 5), 3))
+    hub_c = hubness(knn_mixing(y, knn_indices(prepare(z, "cosine"), 5), 3))
+    assert hub_e[0] > 2.0               # centre class is a strong hub
+    assert np.all(hub_c < 1.3)          # no hub with centred cosine
+
+
+def test_example_direction_follows_larger_share():
+    mix = np.array([[0.9, 0.0], [0.4, 0.6]])
+    assert example_direction(mix, 0, 1) == (1, 0)
+    assert example_direction(mix, 1, 0) == (1, 0)
 
 
 def test_class_names_match_table_1_1():
