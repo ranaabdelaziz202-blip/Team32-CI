@@ -1,0 +1,55 @@
+{
+  "run_id": "ae_run2_latent32",
+  "member": "reemaboulmagd",
+  "commit_hash": "76ac126dbc01839ed694b5ce9e55db08df174da0",
+  "config": {
+    "run_id": "ae_run2_latent32",
+    "description": "Run 2: latent size 32 (only change from Run 1)",
+    "latent_dim": 32,
+    "epochs": 100,
+    "batch_size": 128,
+    "lr": 0.001,
+    "seed": 42,
+    "noise_std": 0.0
+  },
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "sessions": 1,
+  "training_time_sec": 16.35,
+  "peak_gpu_memory_mb": 281.24,
+  "status": "interrupted",
+  "metrics": {
+    "history": [
+      {
+        "epoch": 1,
+        "step": 89,
+        "train_mse": 0.04789326716674847,
+        "val_mse": 0.027409572375150536
+      },
+      {
+        "epoch": 2,
+        "step": 178,
+        "train_mse": 0.02297654967713222,
+        "val_mse": 0.020540963299817874
+      },
+      {
+        "epoch": 3,
+        "step": 267,
+        "train_mse": 0.019689849546451248,
+        "val_mse": 0.01847873456550367
+      },
+      {
+        "epoch": 4,
+        "step": 356,
+        "train_mse": 0.018066689529027163,
+        "val_mse": 0.01740542149198228
+      },
+      {
+        "epoch": 5,
+        "step": 445,
+        "train_mse": 0.017330863502588164,
+        "val_mse": 0.01694772680129301
+      }
+    ]
+  }
+}
