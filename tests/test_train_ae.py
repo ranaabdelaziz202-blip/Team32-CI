@@ -52,8 +52,13 @@ def test_train_then_resume(fake_npz, tmp_path):
     assert record["status"] == "completed"
     assert saved["sessions"] == 2
     assert [h["epoch"] for h in saved["metrics"]["history"]] == [1, 2]
-    assert saved["metrics"]["epochs_done"] == 2
-    assert saved["metrics"]["val_recon_mse"] > 0
+    m = saved["metrics"]
+    assert m["epochs_done"] == 2
+    # the best epoch is the one with the lowest VAL error in the history
+    assert m["val_recon_mse_best"] == min(h["val_mse"] for h in m["history"])
+    assert m["best_epoch"] in (1, 2)
+    assert m["val_recon_mse_best"] <= m["val_recon_mse_final"]
+    assert (ckpt_dir / "smoke" / "model_best.pt").exists()
     assert (ckpt_dir / "smoke" / "model_final.pt").exists()
 
 

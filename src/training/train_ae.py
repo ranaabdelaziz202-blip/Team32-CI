@@ -9,6 +9,8 @@ Usage (from the repo root, e.g. on Colab):
 What one run does:
   * trains the autoencoder on TRAIN for a fixed number of epochs,
   * after every epoch measures the reconstruction error (MSE per pixel) on VAL,
+  * keeps the weights of the epoch with the LOWEST VAL error (model_best.pt):
+    every run trains for the same number of epochs, and the epoch is chosen on VAL,
   * after every epoch saves a checkpoint to Drive, so a dropped Colab session
     can resume from where it stopped (just run the same command again),
   * writes results/runs/<run_id>.json (time, peak GPU memory, metrics) with
@@ -25,26 +27,25 @@ from pathlib import Path
 from typing import Any, Dict
 
 import torch
-import torch.nn.functional as F # f contains ready made functions 
+import torch.nn.functional as F
 
 from src.data.dataset import make_loaders
 from src.models.autoencoder import ConvAutoencoder, count_parameters
-from src.utils.checkpoint import load_checkpoint, save_checkpoint  # resuming after  a disconnect 
+from src.utils.checkpoint import load_checkpoint, save_checkpoint
 from src.utils.run_logger import RunLogger
-from src.utils.seed import set_seed # reproducable randomness
+from src.utils.seed import set_seed
 
 REQUIRED_KEYS = ("run_id", "latent_dim", "epochs", "batch_size", "lr", "seed", "noise_std")
 
-#run 4 
+
 def add_noise(x: torch.Tensor, noise_std: float) -> torch.Tensor:
     """Gaussian noise on the input, clipped back to the valid pixel range [0, 1]."""
     if noise_std <= 0:
         return x
     return (x + noise_std * torch.randn_like(x)).clamp(0.0, 1.0)
-# randn like makes random number havng same shape with image normally distributed 
-# noise std scales the randomness and then the noise its add to every pixel and the clamping must be between 0 and 1 
 
-@torch.no_grad() #tells torch not to track its only for measurment not learning 
+
+@torch.no_grad()
 def evaluate_mse(model: torch.nn.Module, loader, device: torch.device) -> float:
     """Mean squared error per pixel over a whole split (clean input, clean target)."""
     model.eval()
@@ -86,6 +87,10 @@ def train(
     state = load_checkpoint(str(ckpt_path), model, optimizer, None, device=str(device))
     start_epoch, step = state["epoch"], state["step"]
     history = list(logger.record["metrics"].get("history", []))[:start_epoch]
+    best_path = Path(ckpt_dir) / run_id / "model_best.pt"
+    best = min(history, key=lambda h: h["val_mse"]) if history else None
+    best_val = best["val_mse"] if best else float("inf")
+    best_epoch = best["epoch"] if best else 0
     if state["resumed"]:
         print(f"Resuming {run_id} from epoch {start_epoch} (step {step})")
 
@@ -109,29 +114,39 @@ def train(
             history.append({"epoch": epoch + 1, "step": step, "train_mse": train_mse, "val_mse": val_mse})
             print(f"[{run_id}] epoch {epoch + 1}/{config['epochs']}  train_mse={train_mse:.5f}  val_mse={val_mse:.5f}")
 
-            save_checkpoint(str(ckpt_path), model, optimizer, None, epoch=epoch + 1, step=step, best_val_metric=val_mse)
-            logger.update({"history": history}, status="running")
+            if val_mse < best_val:  # new lowest VAL error: keep these weights
+                best_val, best_epoch = val_mse, epoch + 1
+                best_path.parent.mkdir(parents=True, exist_ok=True)
+                torch.save(model.state_dict(), best_path)
+
+            save_checkpoint(str(ckpt_path), model, optimizer, None, epoch=epoch + 1, step=step, best_val_metric=best_val)
+            logger.update({"history": history, "best_epoch": best_epoch, "val_recon_mse_best": best_val},
+                          status="running")
 
     except BaseException:
         # Covers crashes and Ctrl+C / stopped cells: the run is still recorded.
         logger.update({"history": history}, status="interrupted")
         raise
 
-    # Weights only, for the checkpoint registry and for Step 3 / Step 4.
+    # Last-epoch weights, kept for comparison; the model used later is model_best.pt.
     final_path = Path(ckpt_dir) / run_id / "model_final.pt"
     torch.save(model.state_dict(), final_path)
 
     final = {
-        "val_recon_mse": history[-1]["val_mse"] if history else None,
-        "train_recon_mse": history[-1]["train_mse"] if history else None,
+        "val_recon_mse_best": best_val,           # the number used to compare runs (Table 1.2)
+        "best_epoch": best_epoch,
+        "val_recon_mse_final": history[-1]["val_mse"] if history else None,
+        "train_recon_mse_final": history[-1]["train_mse"] if history else None,
         "epochs_done": len(history),
         "steps_done": step,
         "num_params": count_parameters(model),
+        "best_weights": str(best_path),
         "final_weights": str(final_path),
         "history": history,
     }
     logger.update(final, status="completed")
-    print(f"[{run_id}] done: VAL MSE {final['val_recon_mse']:.5f}, "
+    print(f"[{run_id}] done: best VAL MSE {best_val:.5f} at epoch {best_epoch} "
+          f"(last epoch {final['val_recon_mse_final']:.5f}), "
           f"time {logger.record['training_time_sec']:.0f}s, peak GPU {logger.record['peak_gpu_memory_mb']} MB")
     return logger.record
 
