@@ -1,0 +1,17 @@
+{
+  "source_run_id": "ae_run3_latent256",
+  "ckpt_sha256": "3a295567a83f2426fe1f6148570f387f67d7aaae2f1beafd5a1a80bb1cf13871",
+  "val_recon_mse": 0.006326008534085923,
+  "n_val": 1265,
+  "latent_dim": 256,
+  "projection": "t-SNE (sklearn), init=pca, learning_rate=auto, on the same vectors as the k-NN",
+  "distance": "cosine on latents centred on the VAL mean",
+  "perplexity": 30.0,
+  "seed": 42,
+  "overlap_metric": "10-NN class mixing in the full latent space",
+  "same_class_neighbour_share": 0.2976,
+  "hubness_max": {
+    "class": "hammerhead",
+    "value": 1.638
+  }
+}
