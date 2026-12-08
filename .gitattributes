@@ -1,0 +1,17 @@
+# Keep binary artifacts byte-identical regardless of core.autocrlf.
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.npz binary
+*.pt binary
+*.pth binary
+
+# Notebooks are JSON text; keep LF so Colab and Git agree.
+*.ipynb text eol=lf
+
+# Python and Markdown: let Git normalise line endings in the index.
+*.py text
+*.md text
+*.json text
+*.csv text
