@@ -1,0 +1,6 @@
+coordinate,variance,share_of_total_variance,d_brightness,d_red,d_green,d_blue,mean_abs_pixel_change,classes_high,classes_low
+dim 219,5.4855,0.0332,0.1457,0.159,0.1549,0.1232,0.1491,bolo tie +0.33; prairie chicken +0.29,hammerhead -0.59; leafhopper -0.44
+dim 180,4.0311,0.0244,-0.1052,-0.0817,-0.1083,-0.1257,0.1163,leafhopper +0.60; espresso +0.22,bolo tie -0.41; mousetrap -0.23
+dim 150,3.7253,0.0225,0.0978,0.115,0.1047,0.0737,0.1087,bolo tie +0.39; mousetrap +0.29,hammerhead -0.71; leafhopper -0.34
+dim 12,3.2169,0.0194,-0.0842,-0.0709,-0.0878,-0.094,0.0944,leafhopper +0.53; hammerhead +0.28,bolo tie -0.38; prairie chicken -0.20
+dim 194,2.5739,0.0156,0.067,0.047,0.0685,0.0854,0.0817,bolo tie +0.40; space shuttle +0.19,leafhopper -0.61; espresso -0.13

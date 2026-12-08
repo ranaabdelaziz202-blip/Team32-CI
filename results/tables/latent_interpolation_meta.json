@@ -1,0 +1,40 @@
+{
+  "source_run_id": "ae_run3_latent256",
+  "ckpt_sha256": "3a295567a83f2426fe1f6148570f387f67d7aaae2f1beafd5a1a80bb1cf13871",
+  "t_steps": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "pairs": [
+    {
+      "from": "space shuttle",
+      "to": "hammerhead",
+      "val_index_a": 1128,
+      "val_index_b": 35
+    },
+    {
+      "from": "hammerhead",
+      "to": "leafhopper",
+      "val_index_a": 35,
+      "val_index_b": 520
+    },
+    {
+      "from": "overskirt",
+      "to": "bolo tie",
+      "val_index_a": 943,
+      "val_index_b": 717
+    }
+  ],
+  "image_rule": "VAL image nearest (centred cosine) to its class mean latent",
+  "distance": "centred cosine (VAL mean), as in the latent map",
+  "gap_ratio": "distance to nearest real VAL latent (end images excluded) / median VAL 1-NN distance",
+  "typical_gap": 0.9749,
+  "k": 10
+}

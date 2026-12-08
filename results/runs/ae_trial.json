@@ -1,0 +1,43 @@
+{
+  "run_id": "ae_trial",
+  "member": "reemaboulmagd",
+  "commit_hash": "d2fa15c6d54c91b689165411219acf633037f6d2",
+  "config": {
+    "run_id": "ae_trial",
+    "description": "Trial: 2 epochs to check the pipeline and time one epoch",
+    "latent_dim": 64,
+    "epochs": 2,
+    "batch_size": 128,
+    "lr": 0.001,
+    "seed": 42,
+    "noise_std": 0.0
+  },
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "sessions": 1,
+  "training_time_sec": 7.93,
+  "peak_gpu_memory_mb": 289.26,
+  "status": "completed",
+  "metrics": {
+    "history": [
+      {
+        "epoch": 1,
+        "step": 89,
+        "train_mse": 0.048623620082488224,
+        "val_mse": 0.03114502420538499
+      },
+      {
+        "epoch": 2,
+        "step": 178,
+        "train_mse": 0.02657905643743076,
+        "val_mse": 0.02014499332593835
+      }
+    ],
+    "val_recon_mse": 0.02014499332593835,
+    "train_recon_mse": 0.02657905643743076,
+    "epochs_done": 2,
+    "steps_done": 178,
+    "num_params": 1243203,
+    "final_weights": "/content/drive/MyDrive/CSE473_T32/checkpoints/ae_trial/model_final.pt"
+  }
+}

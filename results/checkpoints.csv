@@ -1,1 +1,2 @@
 run_id,milestone,table_ref,model_name,seed,split_evaluated,checkpoint_filename,drive_url,sha256
+ae_run3_latent256,M1,1.2,"ConvAutoencoder (latent 256), best-VAL epoch 31",42,VAL,model_best.pt,https://drive.google.com/file/d/1GgGb_uJdE1BcP9Q1RKREf_lbdLEiHikv/view?usp=drive_link,3a295567a83f2426fe1f6148570f387f67d7aaae2f1beafd5a1a80bb1cf13871
