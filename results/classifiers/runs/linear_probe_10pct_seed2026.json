@@ -1,0 +1,66 @@
+{
+  "run_id": "linear_probe_10pct_seed2026",
+  "model_type": "linear_probe",
+  "label_fraction": 0.1,
+  "config": {
+    "label_fraction": 0.1,
+    "batch_size": 128,
+    "lr": 0.003,
+    "weight_decay": 0.0001,
+    "max_steps": 1400,
+    "eval_every": 140,
+    "patience": 4,
+    "augment": true,
+    "seed": 2026
+  },
+  "trainable_params": 2570,
+  "total_params": 2193226,
+  "steps_executed": 1400,
+  "train_time_sec": 97.1,
+  "peak_gpu_mb": 0.0,
+  "best_val": {
+    "val_loss": 1.812724549025886,
+    "val_acc": 0.38102766798418974,
+    "val_macro_f1": 0.3781521821612402,
+    "best_step": 140
+  },
+  "ckpt_path": "/content/drive/MyDrive/CSE473_T32/stage4_classifiers/checkpoints/linear_probe_10pct_seed2026_best.pt",
+  "ckpt_sha256": "c23b0546b3c0dfc8c1a2e43de4e854f2fa7edbe37e5904761df91400d7c3ee28",
+  "history": [
+    {
+      "step": 140,
+      "train_loss": 1.4460582733154297,
+      "val_loss": 1.812724549025886,
+      "val_acc": 0.38102766798418974,
+      "val_macro_f1": 0.3781521821612402
+    },
+    {
+      "step": 280,
+      "train_loss": 1.3806544542312622,
+      "val_loss": 1.8879299835725265,
+      "val_acc": 0.36996047430830037,
+      "val_macro_f1": 0.36686375025582585
+    },
+    {
+      "step": 420,
+      "train_loss": 1.1338766813278198,
+      "val_loss": 1.9594542965116237,
+      "val_acc": 0.37470355731225297,
+      "val_macro_f1": 0.3725411465500278
+    },
+    {
+      "step": 560,
+      "train_loss": 1.0581640005111694,
+      "val_loss": 2.0173542113172207,
+      "val_acc": 0.36996047430830037,
+      "val_macro_f1": 0.3655612259533577
+    },
+    {
+      "step": 700,
+      "train_loss": 1.074700951576233,
+      "val_loss": 2.0707940693429334,
+      "val_acc": 0.35731225296442687,
+      "val_macro_f1": 0.35349975230138236
+    }
+  ]
+}
