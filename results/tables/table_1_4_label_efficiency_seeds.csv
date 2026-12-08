@@ -1,0 +1,7 @@
+Model_ID,Model,Seed,Run_ID,VAL_top1,VAL_macro_F1,TEST_top1,TEST_macro_F1
+linear_probe,Linear probe (frozen AE),42,clf_linear_probe_10_seed42,0.3723,0.3714,,
+linear_probe,Linear probe (frozen AE),43,clf_linear_probe_10_seed43,0.3628,0.3553,,
+linear_probe,Linear probe (frozen AE),44,clf_linear_probe_10_seed44,0.3597,0.3536,,
+finetune,Fine-tuned AE encoder,42,clf_finetune_10_seed42,0.5447,0.5486,,
+finetune,Fine-tuned AE encoder,43,clf_finetune_10_seed43,0.5423,0.5455,,
+finetune,Fine-tuned AE encoder,44,clf_finetune_10_seed44,0.5597,0.5577,,

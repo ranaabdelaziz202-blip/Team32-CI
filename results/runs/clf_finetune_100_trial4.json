@@ -1,0 +1,151 @@
+{
+  "run_id": "clf_finetune_100_trial4",
+  "member": "Rana Abdelaziz",
+  "commit_hash": "f6db3ebf6ec8a88587d536933ff6ab5563bf53d4",
+  "config": {
+    "n_classes": 10,
+    "feature_dim": 256,
+    "latent_dim": 256,
+    "hidden_dim": 256,
+    "eval_every": 100,
+    "patience_evals": 4,
+    "weight_decay": 0.0001,
+    "eval_batch_size": 256,
+    "pretrained_input_size": 224,
+    "features_run_id": "ae_run3_latent256",
+    "augment": {
+      "pad": 4,
+      "flip_p": 0.5
+    },
+    "subset_index": "results/splits/train_10pct_index.csv",
+    "role": "trial",
+    "study": "stage4",
+    "description": "",
+    "run_id": "clf_finetune_100_trial4",
+    "model_kind": "finetune",
+    "input_kind": "images",
+    "label_fraction": 100,
+    "seed": 42,
+    "max_steps": 2000,
+    "batch_size": 128,
+    "ae_checkpoint": "/content/drive/MyDrive/CSE473_T32/checkpoints/ae_run3_latent256/model_best.pt",
+    "ae_sha256": "3a295567a83f2426fe1f6148570f387f67d7aaae2f1beafd5a1a80bb1cf13871",
+    "lr": 0.0003
+  },
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "sessions": 1,
+  "training_time_sec": 15.01,
+  "peak_gpu_memory_mb": 132.49,
+  "status": "completed",
+  "metrics": {
+    "history": [
+      {
+        "step": 100,
+        "train_loss": 1.6731715416908264,
+        "val_loss": 1.437467,
+        "val_top1": 0.5202,
+        "val_macro_f1": 0.5079
+      },
+      {
+        "step": 200,
+        "train_loss": 1.3344705259799958,
+        "val_loss": 1.280026,
+        "val_top1": 0.5542,
+        "val_macro_f1": 0.5491
+      },
+      {
+        "step": 300,
+        "train_loss": 1.2256162917613984,
+        "val_loss": 1.187958,
+        "val_top1": 0.5913,
+        "val_macro_f1": 0.5888
+      },
+      {
+        "step": 400,
+        "train_loss": 1.1659518456459046,
+        "val_loss": 1.172293,
+        "val_top1": 0.5953,
+        "val_macro_f1": 0.5886
+      },
+      {
+        "step": 500,
+        "train_loss": 1.095233178138733,
+        "val_loss": 1.123606,
+        "val_top1": 0.6142,
+        "val_macro_f1": 0.6243
+      },
+      {
+        "step": 600,
+        "train_loss": 1.0350986158847808,
+        "val_loss": 1.085881,
+        "val_top1": 0.6332,
+        "val_macro_f1": 0.6359
+      },
+      {
+        "step": 700,
+        "train_loss": 1.0133167344331742,
+        "val_loss": 1.080472,
+        "val_top1": 0.6348,
+        "val_macro_f1": 0.6385
+      },
+      {
+        "step": 800,
+        "train_loss": 0.9849605304002762,
+        "val_loss": 1.054646,
+        "val_top1": 0.6514,
+        "val_macro_f1": 0.645
+      },
+      {
+        "step": 900,
+        "train_loss": 0.9521915000677109,
+        "val_loss": 1.029796,
+        "val_top1": 0.6648,
+        "val_macro_f1": 0.6642
+      },
+      {
+        "step": 1000,
+        "train_loss": 0.9241640096902848,
+        "val_loss": 1.038874,
+        "val_top1": 0.6538,
+        "val_macro_f1": 0.6525
+      },
+      {
+        "step": 1100,
+        "train_loss": 0.9123041945695877,
+        "val_loss": 1.004502,
+        "val_top1": 0.6569,
+        "val_macro_f1": 0.6554
+      },
+      {
+        "step": 1200,
+        "train_loss": 0.8826852178573609,
+        "val_loss": 1.020019,
+        "val_top1": 0.649,
+        "val_macro_f1": 0.653
+      },
+      {
+        "step": 1300,
+        "train_loss": 0.8698922389745712,
+        "val_loss": 1.000304,
+        "val_top1": 0.6672,
+        "val_macro_f1": 0.6615
+      }
+    ],
+    "best_step": 900,
+    "val_macro_f1_best": 0.6642,
+    "val_top1_best": 0.6648,
+    "val_loss_best": 1.029796,
+    "steps_done": 1300,
+    "val_macro_f1_final": 0.6615,
+    "val_top1_final": 0.6672,
+    "early_stopped": true,
+    "num_params": 2193226,
+    "encoder_params": 2190656,
+    "inference_ms_per_image": 0.022,
+    "train_subset_size": 11378,
+    "val_size": 1265,
+    "best_weights": "/content/drive/MyDrive/CSE473_T32/checkpoints/clf_finetune_100_trial4/model_best.pt",
+    "final_weights": "/content/drive/MyDrive/CSE473_T32/checkpoints/clf_finetune_100_trial4/model_final.pt"
+  }
+}

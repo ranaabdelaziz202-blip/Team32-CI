@@ -1,0 +1,44 @@
+{
+  "linear_probe": {
+    "chosen_trial_run_id": "clf_linear_probe_100_trial2",
+    "chosen_settings": {
+      "lr": 0.01,
+      "weight_decay": 0.0001,
+      "hidden_dim": 256
+    },
+    "val_macro_f1": 0.4597,
+    "val_top1": 0.4672,
+    "val_loss": 1.730753,
+    "n_trials": 4,
+    "selection_rule": "Highest VAL macro-F1 across trials; ties broken by higher VAL top-1, then lower VAL loss. The chosen trial is kept unchanged at 10% labels.",
+    "final_100_run_id": "clf_linear_probe_100_trial2"
+  },
+  "mlp_probe": {
+    "chosen_trial_run_id": "clf_mlp_probe_100_trial2",
+    "chosen_settings": {
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "hidden_dim": 256
+    },
+    "val_macro_f1": 0.5597,
+    "val_top1": 0.5621,
+    "val_loss": 1.422244,
+    "n_trials": 4,
+    "selection_rule": "Highest VAL macro-F1 across trials; ties broken by higher VAL top-1, then lower VAL loss. The chosen trial is kept unchanged at 10% labels.",
+    "final_100_run_id": "clf_mlp_probe_100_trial2"
+  },
+  "finetune": {
+    "chosen_trial_run_id": "clf_finetune_100_trial6",
+    "chosen_settings": {
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "hidden_dim": 256
+    },
+    "val_macro_f1": 0.6937,
+    "val_top1": 0.6941,
+    "val_loss": 0.988237,
+    "n_trials": 6,
+    "selection_rule": "Highest VAL macro-F1 across trials; ties broken by higher VAL top-1, then lower VAL loss. The chosen trial is kept unchanged at 10% labels.",
+    "final_100_run_id": "clf_finetune_100_trial6"
+  }
+}

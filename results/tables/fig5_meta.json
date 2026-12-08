@@ -1,0 +1,7 @@
+{
+  "rule": "highest VAL macro-F1 among the four non-pretrained models",
+  "run_id": "clf_finetune_100_trial6",
+  "model": "Fine-tuned AE encoder",
+  "val_macro_f1": 0.6937,
+  "test_macro_f1": ""
+}

@@ -1,0 +1,15 @@
+Model_ID,Model,Run_ID,Trial,LR,Weight_decay,Hidden_dim,VAL_top1,VAL_macro_F1,VAL_loss,Steps,Early_stopped,Params,Train_time_s,Peak_GPU_MB,Chosen
+linear_probe,Linear probe (frozen AE),clf_linear_probe_100_trial1,1,0.01,0.0,256,0.4664,0.459,1.7308,2000,True,2570,3.6,16.93,
+linear_probe,Linear probe (frozen AE),clf_linear_probe_100_trial2,2,0.01,0.0001,256,0.4672,0.4597,1.7308,2000,True,2570,3.4,16.93,yes
+linear_probe,Linear probe (frozen AE),clf_linear_probe_100_trial3,3,0.001,0.0,256,0.4506,0.4406,1.672,1000,True,2570,1.9,16.93,
+linear_probe,Linear probe (frozen AE),clf_linear_probe_100_trial4,4,0.001,0.0001,256,0.4506,0.4406,1.672,1000,True,2570,2.0,16.93,
+mlp_probe,MLP probe (frozen AE),clf_mlp_probe_100_trial1,1,0.001,0.0001,128,0.5462,0.5448,1.442,1600,True,34186,3.5,17.42,
+mlp_probe,MLP probe (frozen AE),clf_mlp_probe_100_trial2,2,0.001,0.0001,256,0.5621,0.5597,1.4222,1400,True,68362,3.1,18.19,yes
+mlp_probe,MLP probe (frozen AE),clf_mlp_probe_100_trial3,3,0.01,0.0001,128,0.5312,0.5264,1.5967,700,True,34186,1.6,17.42,
+mlp_probe,MLP probe (frozen AE),clf_mlp_probe_100_trial4,4,0.01,0.0001,256,0.5194,0.518,1.9986,800,True,68362,1.6,18.19,
+finetune,Fine-tuned AE encoder,clf_finetune_100_trial1,1,0.0001,0.0,256,0.649,0.6464,1.0477,2000,False,2193226,22.8,131.74,
+finetune,Fine-tuned AE encoder,clf_finetune_100_trial2,2,0.0001,0.0001,256,0.649,0.6464,1.0477,2000,False,2193226,22.1,132.49,
+finetune,Fine-tuned AE encoder,clf_finetune_100_trial3,3,0.0003,0.0,256,0.6601,0.6588,1.0281,1300,True,2193226,14.7,132.49,
+finetune,Fine-tuned AE encoder,clf_finetune_100_trial4,4,0.0003,0.0001,256,0.6648,0.6642,1.0298,1300,True,2193226,15.0,132.49,
+finetune,Fine-tuned AE encoder,clf_finetune_100_trial5,5,0.001,0.0,256,0.687,0.6894,0.9935,2000,False,2193226,22.4,132.49,
+finetune,Fine-tuned AE encoder,clf_finetune_100_trial6,6,0.001,0.0001,256,0.6941,0.6937,0.9882,2000,False,2193226,22.9,132.49,yes

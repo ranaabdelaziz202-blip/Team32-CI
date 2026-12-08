@@ -1,0 +1,4 @@
+Model_ID,Model,Encoder_init,Labels,Run_ID,VAL_top1,VAL_macro_F1,TEST_top1,TEST_macro_F1,Params,Train_time_s,Peak_GPU_MB,Inference_ms_per_image,Steps,Early_stopped,Val_loss,Checkpoint_sha256
+linear_probe,Linear probe (frozen AE),"AE encoder, frozen",100%,clf_linear_probe_100_trial2,0.4672,0.4597,,,2570,3.4,16.93,0.001,2000,True,1.7308,ec99b50717cde221bc5c9a0de3efa0e4e622ee84adc0b05d8ade1f86f70c7148
+mlp_probe,MLP probe (frozen AE),"AE encoder, frozen",100%,clf_mlp_probe_100_trial2,0.5621,0.5597,,,68362,3.1,18.19,0.001,1400,True,1.4222,8677ddfeb0747f0c29184ab16b9fff76ddd5749b7911693ebffd9803148c2f9b
+finetune,Fine-tuned AE encoder,"AE encoder, fine-tuned",100%,clf_finetune_100_trial6,0.6941,0.6937,,,2193226,22.9,132.49,0.02,2000,False,0.9882,338003e70d356eaae7b6771ac83b6e1b35937383b47fc7408e1d9d4b0b6c500c

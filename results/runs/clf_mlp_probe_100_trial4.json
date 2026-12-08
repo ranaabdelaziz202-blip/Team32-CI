@@ -1,0 +1,116 @@
+{
+  "run_id": "clf_mlp_probe_100_trial4",
+  "member": "Rana Abdelaziz",
+  "commit_hash": "f6db3ebf6ec8a88587d536933ff6ab5563bf53d4",
+  "config": {
+    "n_classes": 10,
+    "feature_dim": 256,
+    "latent_dim": 256,
+    "hidden_dim": 256,
+    "eval_every": 100,
+    "patience_evals": 4,
+    "weight_decay": 0.0001,
+    "eval_batch_size": 256,
+    "pretrained_input_size": 224,
+    "features_run_id": "ae_run3_latent256",
+    "augment": {
+      "pad": 4,
+      "flip_p": 0.5
+    },
+    "subset_index": "results/splits/train_10pct_index.csv",
+    "role": "trial",
+    "study": "stage4",
+    "description": "",
+    "run_id": "clf_mlp_probe_100_trial4",
+    "model_kind": "mlp_probe",
+    "input_kind": "features",
+    "label_fraction": 100,
+    "seed": 42,
+    "max_steps": 2000,
+    "batch_size": 128,
+    "ae_checkpoint": null,
+    "ae_sha256": null,
+    "lr": 0.01
+  },
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "sessions": 1,
+  "training_time_sec": 1.62,
+  "peak_gpu_memory_mb": 18.19,
+  "status": "completed",
+  "metrics": {
+    "history": [
+      {
+        "step": 100,
+        "train_loss": 1.5167908692359924,
+        "val_loss": 1.579222,
+        "val_top1": 0.5083,
+        "val_macro_f1": 0.4992
+      },
+      {
+        "step": 200,
+        "train_loss": 1.148170028924942,
+        "val_loss": 1.691362,
+        "val_top1": 0.5154,
+        "val_macro_f1": 0.5145
+      },
+      {
+        "step": 300,
+        "train_loss": 1.0207041335105895,
+        "val_loss": 1.703398,
+        "val_top1": 0.5178,
+        "val_macro_f1": 0.5113
+      },
+      {
+        "step": 400,
+        "train_loss": 0.8030799639225006,
+        "val_loss": 1.998611,
+        "val_top1": 0.5194,
+        "val_macro_f1": 0.518
+      },
+      {
+        "step": 500,
+        "train_loss": 0.6951715686917305,
+        "val_loss": 2.279327,
+        "val_top1": 0.502,
+        "val_macro_f1": 0.5088
+      },
+      {
+        "step": 600,
+        "train_loss": 0.6158936268091202,
+        "val_loss": 2.296844,
+        "val_top1": 0.5043,
+        "val_macro_f1": 0.4978
+      },
+      {
+        "step": 700,
+        "train_loss": 0.5015404203534126,
+        "val_loss": 2.527898,
+        "val_top1": 0.5083,
+        "val_macro_f1": 0.5048
+      },
+      {
+        "step": 800,
+        "train_loss": 0.4369943517446518,
+        "val_loss": 2.838326,
+        "val_top1": 0.4996,
+        "val_macro_f1": 0.4967
+      }
+    ],
+    "best_step": 400,
+    "val_macro_f1_best": 0.518,
+    "val_top1_best": 0.5194,
+    "val_loss_best": 1.998611,
+    "steps_done": 800,
+    "val_macro_f1_final": 0.4967,
+    "val_top1_final": 0.4996,
+    "early_stopped": true,
+    "num_params": 68362,
+    "encoder_params": 0,
+    "inference_ms_per_image": 0.001,
+    "train_subset_size": 11378,
+    "val_size": 1265,
+    "best_weights": "/content/drive/MyDrive/CSE473_T32/checkpoints/clf_mlp_probe_100_trial4/model_best.pt",
+    "final_weights": "/content/drive/MyDrive/CSE473_T32/checkpoints/clf_mlp_probe_100_trial4/model_final.pt"
+  }
+}

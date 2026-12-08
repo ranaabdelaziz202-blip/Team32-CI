@@ -1,0 +1,172 @@
+{
+  "run_id": "clf_mlp_probe_100_trial1",
+  "member": "Rana Abdelaziz",
+  "commit_hash": "f6db3ebf6ec8a88587d536933ff6ab5563bf53d4",
+  "config": {
+    "n_classes": 10,
+    "feature_dim": 256,
+    "latent_dim": 256,
+    "hidden_dim": 128,
+    "eval_every": 100,
+    "patience_evals": 4,
+    "weight_decay": 0.0001,
+    "eval_batch_size": 256,
+    "pretrained_input_size": 224,
+    "features_run_id": "ae_run3_latent256",
+    "augment": {
+      "pad": 4,
+      "flip_p": 0.5
+    },
+    "subset_index": "results/splits/train_10pct_index.csv",
+    "role": "trial",
+    "study": "stage4",
+    "description": "",
+    "run_id": "clf_mlp_probe_100_trial1",
+    "model_kind": "mlp_probe",
+    "input_kind": "features",
+    "label_fraction": 100,
+    "seed": 42,
+    "max_steps": 2000,
+    "batch_size": 128,
+    "ae_checkpoint": null,
+    "ae_sha256": null,
+    "lr": 0.001
+  },
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "sessions": 1,
+  "training_time_sec": 3.52,
+  "peak_gpu_memory_mb": 17.42,
+  "status": "completed",
+  "metrics": {
+    "history": [
+      {
+        "step": 100,
+        "train_loss": 1.79081258893013,
+        "val_loss": 1.624892,
+        "val_top1": 0.4443,
+        "val_macro_f1": 0.4333
+      },
+      {
+        "step": 200,
+        "train_loss": 1.4667945683002472,
+        "val_loss": 1.504555,
+        "val_top1": 0.4941,
+        "val_macro_f1": 0.4849
+      },
+      {
+        "step": 300,
+        "train_loss": 1.3462274849414826,
+        "val_loss": 1.469871,
+        "val_top1": 0.5194,
+        "val_macro_f1": 0.5042
+      },
+      {
+        "step": 400,
+        "train_loss": 1.2494925570487976,
+        "val_loss": 1.435735,
+        "val_top1": 0.5249,
+        "val_macro_f1": 0.5167
+      },
+      {
+        "step": 500,
+        "train_loss": 1.184227539896965,
+        "val_loss": 1.425576,
+        "val_top1": 0.532,
+        "val_macro_f1": 0.5263
+      },
+      {
+        "step": 600,
+        "train_loss": 1.1320335847139358,
+        "val_loss": 1.412615,
+        "val_top1": 0.5273,
+        "val_macro_f1": 0.5261
+      },
+      {
+        "step": 700,
+        "train_loss": 1.0607449293136597,
+        "val_loss": 1.413775,
+        "val_top1": 0.5304,
+        "val_macro_f1": 0.5225
+      },
+      {
+        "step": 800,
+        "train_loss": 1.0097529357671737,
+        "val_loss": 1.411031,
+        "val_top1": 0.5352,
+        "val_macro_f1": 0.5329
+      },
+      {
+        "step": 900,
+        "train_loss": 0.9720833897590637,
+        "val_loss": 1.420171,
+        "val_top1": 0.5399,
+        "val_macro_f1": 0.5332
+      },
+      {
+        "step": 1000,
+        "train_loss": 0.9505801898241043,
+        "val_loss": 1.425794,
+        "val_top1": 0.5415,
+        "val_macro_f1": 0.5375
+      },
+      {
+        "step": 1100,
+        "train_loss": 0.8955328637361526,
+        "val_loss": 1.438138,
+        "val_top1": 0.5407,
+        "val_macro_f1": 0.54
+      },
+      {
+        "step": 1200,
+        "train_loss": 0.850360500216484,
+        "val_loss": 1.442032,
+        "val_top1": 0.5462,
+        "val_macro_f1": 0.5448
+      },
+      {
+        "step": 1300,
+        "train_loss": 0.8274697542190552,
+        "val_loss": 1.441122,
+        "val_top1": 0.5447,
+        "val_macro_f1": 0.5418
+      },
+      {
+        "step": 1400,
+        "train_loss": 0.7876472252607346,
+        "val_loss": 1.444629,
+        "val_top1": 0.5447,
+        "val_macro_f1": 0.5445
+      },
+      {
+        "step": 1500,
+        "train_loss": 0.7452691853046417,
+        "val_loss": 1.479274,
+        "val_top1": 0.5415,
+        "val_macro_f1": 0.5357
+      },
+      {
+        "step": 1600,
+        "train_loss": 0.7074619999527931,
+        "val_loss": 1.501566,
+        "val_top1": 0.5462,
+        "val_macro_f1": 0.5398
+      }
+    ],
+    "best_step": 1200,
+    "val_macro_f1_best": 0.5448,
+    "val_top1_best": 0.5462,
+    "val_loss_best": 1.442032,
+    "steps_done": 1600,
+    "val_macro_f1_final": 0.5398,
+    "val_top1_final": 0.5462,
+    "early_stopped": true,
+    "num_params": 34186,
+    "encoder_params": 0,
+    "inference_ms_per_image": 0.001,
+    "train_subset_size": 11378,
+    "val_size": 1265,
+    "best_weights": "/content/drive/MyDrive/CSE473_T32/checkpoints/clf_mlp_probe_100_trial1/model_best.pt",
+    "final_weights": "/content/drive/MyDrive/CSE473_T32/checkpoints/clf_mlp_probe_100_trial1/model_final.pt"
+  }
+}
