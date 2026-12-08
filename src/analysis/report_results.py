@@ -160,7 +160,9 @@ def main() -> None:
     if "finetune" in ten14 and "supervised" in ten14 and "linear_probe" in ten14:
         ft10, sup10, lin10 = ten14["finetune"], ten14["supervised"], ten14["linear_probe"]
         gap = (f(ft10, "VAL_macro_F1_mean") or 0) - (f(sup10, "VAL_macro_F1_mean") or 0)
-        spread = max(x for x in (f(ft10, "VAL_macro_F1_std"), f(sup10, "VAL_macro_F1_std")) if x is not None)
+        std_values = [x for x in (f(ft10, "VAL_macro_F1_std"), f(sup10, "VAL_macro_F1_std"))
+                      if x is not None]
+        spread = max(std_values) if std_values else 0.0
         pooled = (seed_gap(args.runs_dir, "finetune", "val_macro_f1_best") or 0,
                   seed_gap(args.runs_dir, "supervised", "val_macro_f1_best") or 0)
         findings.append(
