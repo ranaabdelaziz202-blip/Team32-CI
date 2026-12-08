@@ -1,0 +1,84 @@
+{
+  "run_id": "pretrained_resnet18_100pct_trial2",
+  "member": "Momen Ahmed",
+  "status": "completed",
+  "model_type": "pretrained_resnet18",
+  "label_fraction": 1.0,
+  "train_images": 11378,
+  "config": {
+    "label_fraction": 1.0,
+    "input_size": 112,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "augment": true,
+    "seed": 42
+  },
+  "protocol": {
+    "max_steps": 3000,
+    "eval_every": 200,
+    "patience": 5,
+    "batch_size": 128
+  },
+  "seed": 42,
+  "gpu": "Tesla T4",
+  "trainable_params": 11181642,
+  "total_params": 11181642,
+  "pretrained": "torchvision ResNet18_Weights.IMAGENET1K_V1; all layers fine-tuned; new 10-class fc",
+  "steps_executed": 1200,
+  "stopped_early": true,
+  "train_time_sec": 154.15,
+  "peak_gpu_mb": 910.83,
+  "inference_ms_per_image": 0.3664,
+  "best_val": {
+    "val_loss": 0.2280118128763357,
+    "val_acc": 0.9367588932806324,
+    "val_macro_f1": 0.9369671866753487,
+    "best_step": 200
+  },
+  "ckpt_path": "/content/drive/MyDrive/CSE473_T32/stage5_baselines_test/checkpoints/pretrained_resnet18_100pct_trial2_best.pt",
+  "ckpt_sha256": "f190c8a65963a92b55886d6f2c2d3c84281402cd11d9eca7e744cec3133f2b0d",
+  "history": [
+    {
+      "step": 200,
+      "train_loss": 0.020826544612646103,
+      "val_loss": 0.2280118128763357,
+      "val_acc": 0.9367588932806324,
+      "val_macro_f1": 0.9369671866753487
+    },
+    {
+      "step": 400,
+      "train_loss": 0.020438505336642265,
+      "val_loss": 0.2905360544917612,
+      "val_acc": 0.9169960474308301,
+      "val_macro_f1": 0.915829944993148
+    },
+    {
+      "step": 600,
+      "train_loss": 0.0232706181704998,
+      "val_loss": 0.33768869650811545,
+      "val_acc": 0.9075098814229249,
+      "val_macro_f1": 0.9087294542424427
+    },
+    {
+      "step": 800,
+      "train_loss": 0.07830391824245453,
+      "val_loss": 0.324357743805694,
+      "val_acc": 0.9138339920948617,
+      "val_macro_f1": 0.9135602299434543
+    },
+    {
+      "step": 1000,
+      "train_loss": 0.02060425654053688,
+      "val_loss": 0.2911341496842652,
+      "val_acc": 0.9130434782608695,
+      "val_macro_f1": 0.9131091477507539
+    },
+    {
+      "step": 1200,
+      "train_loss": 0.016657594591379166,
+      "val_loss": 0.33461625609296586,
+      "val_acc": 0.9154150197628459,
+      "val_macro_f1": 0.9143505017023046
+    }
+  ]
+}
