@@ -1,0 +1,6 @@
+model,run_id,val_acc,val_macro_f1,test_acc,test_macro_f1,trainable_params,total_params,train_time_s,peak_gpu_mb,inference_ms_per_image,steps_executed,best_step
+linear_probe,linear_probe_100pct_trial3,0.4743,0.4663,0.45,0.4483,2570,2193226,6.59,145.18,0.0299,3000,3000
+mlp_probe,mlp_probe_100pct_trial1,0.5605,0.5583,0.542,0.5379,68362,2259018,7.58,145.44,0.0299,2600,1600
+fine_tuned,fine_tuned_100pct_trial1,0.6387,0.6358,0.636,0.6342,2193226,2193226,22.88,103.72,0.0212,2600,1600
+supervised_baseline,supervised_baseline_100pct_trial2,0.6854,0.6861,0.696,0.6964,2193226,2193226,24.73,103.72,0.0208,3000,2400
+pretrained_resnet18,pretrained_resnet18_100pct_trial1,0.9628,0.9634,0.942,0.942,11181642,11181642,256.97,910.56,0.3718,2000,1000
