@@ -1,0 +1,36 @@
+{
+  "protocol_name": "Team T32 unified classifier protocol (Milestone 1, Stage 4/5)",
+  "description": "Every classifier uses these settings unchanged. Only the model, its starting point and (during trials) the hyper-parameters in clf_trials.json change.",
+  "max_steps": 2000,
+  "batch_size": 128,
+  "eval_every": 100,
+  "patience_evals": 4,
+  "n_classes": 10,
+  "feature_dim": 256,
+  "latent_dim": 256,
+  "hidden_dim": 256,
+  "weight_decay": 0.0001,
+  "eval_batch_size": 256,
+  "pretrained_input_size": 224,
+  "augmentation": {
+    "pad": 4,
+    "flip_p": 0.5
+  },
+  "features_run_id": "ae_run3_latent256",
+  "subset_index": "results/splits/train_10pct_index.csv",
+  "seeds_10pct": [
+    42,
+    43,
+    44
+  ],
+  "selection_metric": "val_macro_f1",
+  "selection_rule": "Highest VAL macro-F1 across trials; ties broken by higher VAL top-1, then lower VAL loss. The chosen trial is kept unchanged at 10% labels.",
+  "max_trials_per_model": 8,
+  "early_stopping": "Stop after 400 steps (4 evaluations) without a new best VAL macro-F1; keep the best-VAL weights.",
+  "optimiser": "AdamW with a constant learning rate (no schedule), so every model sees exactly the same step budget.",
+  "notes": [
+    "The 10% runs use results/splits/train_10pct_index.csv (1,137 images) for every model and every seed.",
+    "The frozen probes are trained on features encoded once from un-augmented images; the image models use the fixed crop+flip augmentation.",
+    "The pretrained ResNet-18 is an upper reference, not a competitor; it is compared on TEST only and is not tuned beyond its two reference trials."
+  ]
+}

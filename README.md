@@ -76,3 +76,137 @@ python -m pytest -v
 ```
 
 This regenerates `results/tables/table_1_1_dataset.csv` from the committed split index files (`results/splits/*.csv`) and verifies zero leakage between `TRAIN` and `VAL`, strict subset containment for `train_10pct_index.csv`, and unit tests for `RunLogger` and `checkpoints.csv` SHA-256 registration.
+
+---
+
+## Stage 4: AE-Based Classifiers (`feat/m4-classifiers`)
+
+Stage 4 trains three classifiers on the autoencoder chosen in Stage 2:
+
+| Model | Input | Label fractions |
+| :--- | :--- | :--- |
+| Linear probe | frozen encoder latents, encoded once without augmentation | 100% + 10% × 3 seeds |
+| MLP probe | same cached latents, one hidden layer + ReLU | 100% only |
+| Fine-tuned encoder | images, fixed crop + flip | 100% + 10% × 3 seeds |
+
+All models share one pre-registered protocol (`configs/clf_shared.json`): 2,000 AdamW
+steps (not epochs), batch 128, VAL every 100 steps, early stopping after 400 steps
+without a new best VAL macro-F1, at most 8 trials per model at 100% labels, and the
+fixed `results/splits/train_10pct_index.csv` subset for the 10% runs. Predictions were
+committed to `results/predictions.md` before training.
+
+### Code
+
+| Path | Purpose |
+| :--- | :--- |
+| `src/models/classifiers.py` | linear probe, MLP probe, encoder classifier, ResNet-18 builder |
+| `src/data/augment.py` | the one fixed augmentation (reflect-pad 4, random 64×64 crop, horizontal flip 0.5) |
+| `src/data/classifier_data.py` | index-driven splits, cached-feature loading, step-based batching, 224×224 ImageNet input |
+| `src/analysis/encode_features.py` | encodes TRAIN/VAL (and, once at the end, TEST) with hash + VAL-MSE checks |
+| `src/training/train_classifier.py` | unified step-based trainer, resume with RNG state, VAL early stopping, metrics, confusion matrix |
+| `src/training/run_classifier_study.py` | trials, pre-registered selection rule, three-seed 10% repeats |
+| `src/analysis/register_classifier_checkpoints.py` | SHA-256 registry rows for Tables 1.3/1.4 checkpoints |
+| `src/analysis/classifier_results.py` | Tables 1.3/1.4, Fig. 5, training curves |
+| `configs/clf_shared.json`, `configs/clf_trials.json` | protocol and trial grids |
+
+### Commands (Colab, from the repo root)
+
+```bash
+# 1. cache frozen features (verifies the AE checkpoint hash and VAL MSE)
+python -m src.analysis.encode_features --npz $NPZ --ckpt $AE_CKPT --out-dir $FEAT_DIR --splits train,val
+
+# 2. trials at 100% labels (print them first with --dry-run)
+python -m src.training.run_classifier_study --phase trials --models linear_probe,mlp_probe,finetune ...
+
+# 3. apply the selection rule and run the 10% seeds
+python -m src.training.run_classifier_study --phase final --models linear_probe,mlp_probe,finetune ...
+
+# 4. register final checkpoints, then build the partial tables
+python -m src.analysis.register_classifier_checkpoints --ckpt-dir $CKPT_DIR --drive-folder-url <DRIVE_FOLDER_URL>
+python -m src.analysis.classifier_results
+```
+
+The driver `notebooks/step4_classifiers.ipynb` runs all of this in order.
+
+## Stage 5: Baselines, Single TEST Pass and Hand-In
+
+Stage 5 adds:
+
+* **Supervised baseline** — `Encoder(256)` from random init plus the *same* one-layer
+  head as the fine-tuned encoder (100% + 10% × 3 seeds, max 8 trials).
+* **Pretrained reference** — ImageNet-1k ResNet-18 with a 10-class head, 224×224
+  inputs, 100% TRAIN, one fixed setting (VAL is contaminated by ImageNet pretraining,
+  so it is compared on TEST only and labelled as an upper reference).
+* **One TEST pass** over the five 100% models and the nine 10% seed runs.
+* **Tables 1.3/1.4, Fig. 5, report sections and the tagged repository.**
+
+```bash
+# trials for the two Stage 5 models, then the supervised 10% seeds
+python -m src.training.run_classifier_study --phase trials --models supervised,pretrained_resnet18 ...
+python -m src.training.run_classifier_study --phase final  --models supervised,pretrained_resnet18 ...
+
+# register all final checkpoints (all 14 runs) BEFORE touching TEST
+python -m src.analysis.register_classifier_checkpoints --ckpt-dir $CKPT_DIR --drive-folder-url <DRIVE_FOLDER_URL>
+
+# cache TEST features once (explicit --allow-test)
+python -m src.analysis.encode_features --npz $NPZ --ckpt $AE_CKPT --out-dir $FEAT_DIR --splits test --allow-test
+
+# the single final TEST pass, then the final tables / Fig. 5 / report
+python -m src.evaluation.evaluate_final_models --npz $NPZ --features-dir $FEAT_DIR --ckpt-dir $CKPT_DIR --allow-test
+python -m src.analysis.classifier_results --require-test
+python -m src.analysis.report_results
+python -m src.analysis.contribution_report
+
+# build the PDF (reportlab, no pandoc/LaTeX needed)
+pip install reportlab
+python report/build_report_pdf.py
+```
+
+`evaluate_final_models` refuses to run if any checkpoint is missing from
+`results/checkpoints.csv`, never overwrites an existing TEST result without
+`--force`, and prints the command that regenerates the tables. The driver is
+`notebooks/step5_final_eval.ipynb`.
+
+### Deliverables produced
+
+| File | Contents |
+| :--- | :--- |
+| `results/runs/clf_*.json` | every run, including trials and interrupted sessions |
+| `results/tables/table_1_3_classifiers.csv` | the five 100% models, VAL + TEST, cost |
+| `results/tables/table_1_3_trials.csv` | every trial with the chosen one marked |
+| `results/tables/table_1_4_label_efficiency.csv` | 100% vs 10% mean ± std over seeds |
+| `results/figures/fig5_test_confusion.png` | Fig. 5, TEST confusion matrix of the best non-pretrained model |
+| `results/figures/fig5_classifier_training_curves.png` | VAL curves of the five 100% runs |
+| `results/tables/classifier_final_selection.json` | the pre-registered selection outcome |
+| `report/section_methods_classifiers.md`, `section_protocol.md`, `section_summary.md`, `section_discussion.md`, `section_contribution.md`, `section_ai_disclosure.md` | report sections |
+| `report/section_results_classifiers.md` | generated from the committed tables and run records |
+| `report/milestone_1_report.pdf` | final PDF, built by `report/build_report_pdf.py` |
+| `report/contribution_table.csv`, `contribution_summary.md`, `fig_contribution_weekly.png` | generated Git contribution report |
+
+### Tests
+
+```bash
+python -m pytest -v
+```
+
+The Stage 4/5 tests use synthetic tensors and a tiny fake dataset on CPU: they cover
+the augmentation, classifier shapes and parameter counts, data subsetting, cached
+features, the step-based trainer and its resume path, metric calculations, table and
+figure generation, the results-section generator, the contribution parser and the TEST
+preflight checks. No test reads the real dataset and no test touches TEST results.
+
+## Final submission
+
+After the PR is merged:
+
+```bash
+git checkout main
+git pull origin main
+python -m pytest -v
+git tag -a m1-final -m "Team T32 Milestone 1 final submission"
+git push origin m1-final
+```
+
+The tag must point at the commit that contains the run records, tables, figures,
+checkpoint registry, report sections and the compiled PDF.
+

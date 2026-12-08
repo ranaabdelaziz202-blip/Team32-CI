@@ -26,6 +26,7 @@ def save_checkpoint(
     epoch: int,
     step: int,
     best_val_metric: float,
+    extra: Optional[Dict[str, Any]] = None,
 ) -> None:
     path = Path(ckpt_path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -37,6 +38,9 @@ def save_checkpoint(
         "model_state_dict": model.state_dict(),
         "optimizer_state_dict": optimizer.state_dict(),
         "scheduler_state_dict": scheduler.state_dict() if scheduler is not None else None,
+        # Stage 4 uses this for the random-number-generator states, so a resumed
+        # step-based run continues with exactly the same batch/augmentation stream.
+        "extra": extra or {},
     }
     torch.save(payload, tmp_path)
     tmp_path.replace(path)
@@ -64,6 +68,7 @@ def load_checkpoint(
         "epoch": int(ckpt["epoch"]),
         "step": int(ckpt["step"]),
         "best_val_metric": ckpt.get("best_val_metric"),
+        "extra": ckpt.get("extra", {}),
         "resumed": True,
     }
 

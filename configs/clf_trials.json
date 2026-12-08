@@ -1,0 +1,67 @@
+{
+  "description": "Hyper-parameter trials, all at 100% of the labels (at most 8 per model). One setting changes per trial around a justified default.",
+  "models": {
+    "linear_probe": {
+      "study": "stage4",
+      "input_kind": "features",
+      "label_fractions": [100, 10],
+      "default": {"lr": 0.01, "weight_decay": 0.0001},
+      "trials": [
+        {"lr": 0.01, "weight_decay": 0.0},
+        {"lr": 0.01, "weight_decay": 0.0001},
+        {"lr": 0.001, "weight_decay": 0.0},
+        {"lr": 0.001, "weight_decay": 0.0001}
+      ]
+    },
+    "mlp_probe": {
+      "study": "stage4",
+      "input_kind": "features",
+      "label_fractions": [100],
+      "default": {"lr": 0.001, "weight_decay": 0.0001, "hidden_dim": 256},
+      "trials": [
+        {"lr": 0.001, "weight_decay": 0.0001, "hidden_dim": 128},
+        {"lr": 0.001, "weight_decay": 0.0001, "hidden_dim": 256},
+        {"lr": 0.01, "weight_decay": 0.0001, "hidden_dim": 128},
+        {"lr": 0.01, "weight_decay": 0.0001, "hidden_dim": 256}
+      ]
+    },
+    "finetune": {
+      "study": "stage4",
+      "input_kind": "images",
+      "label_fractions": [100, 10],
+      "default": {"lr": 0.0003, "weight_decay": 0.0001},
+      "trials": [
+        {"lr": 0.0001, "weight_decay": 0.0},
+        {"lr": 0.0001, "weight_decay": 0.0001},
+        {"lr": 0.0003, "weight_decay": 0.0},
+        {"lr": 0.0003, "weight_decay": 0.0001},
+        {"lr": 0.001, "weight_decay": 0.0},
+        {"lr": 0.001, "weight_decay": 0.0001}
+      ]
+    },
+    "supervised": {
+      "study": "stage5",
+      "input_kind": "images",
+      "label_fractions": [100, 10],
+      "default": {"lr": 0.0003, "weight_decay": 0.0001},
+      "trials": [
+        {"lr": 0.0001, "weight_decay": 0.0},
+        {"lr": 0.0001, "weight_decay": 0.0001},
+        {"lr": 0.0003, "weight_decay": 0.0},
+        {"lr": 0.0003, "weight_decay": 0.0001},
+        {"lr": 0.001, "weight_decay": 0.0},
+        {"lr": 0.001, "weight_decay": 0.0001}
+      ]
+    },
+    "pretrained_resnet18": {
+      "study": "stage5",
+      "input_kind": "images",
+      "label_fractions": [100],
+      "description": "Upper reference only. One fixed setting, no tuning: ImageNet-1k pretraining already saw images from our TRAIN and VAL splits, so VAL cannot be used to choose its trials fairly. Compared on TEST only.",
+      "default": {"lr": 0.0001, "weight_decay": 0.0001},
+      "trials": [
+        {"lr": 0.0001, "weight_decay": 0.0001}
+      ]
+    }
+  }
+}
